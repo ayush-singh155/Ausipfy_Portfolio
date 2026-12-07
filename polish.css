@@ -1,0 +1,204 @@
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 30;
+  padding: 12px 16px;
+  background: #7de3d1;
+  color: #09131a;
+  font-size: 13px;
+  font-weight: 800;
+  transform: translateY(-160%);
+  transition: transform 0.2s;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.brand-photo {
+  width: 31px;
+  height: 31px;
+  flex: 0 0 31px;
+  border: 1px solid #7de3d1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.portrait-card {
+  position: relative;
+  z-index: 2;
+  width: min(340px, 76%);
+  aspect-ratio: 0.78;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #ffffff55;
+  border-radius: 18px;
+  background: #101827;
+  box-shadow: 0 35px 100px #000a, 0 0 0 8px #7de3d10a;
+  transform: rotate(2deg);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.portrait-card::before {
+  position: absolute;
+  z-index: 1;
+  inset: 10px;
+  border: 1px solid #ffffff45;
+  border-radius: 11px;
+  content: "";
+  pointer-events: none;
+}
+
+.portrait-card:hover {
+  transform: rotate(0) translateY(-5px);
+  box-shadow: 0 44px 110px #000c, 0 0 0 8px #7de3d11a;
+}
+
+.hero-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: saturate(1.05) contrast(1.03);
+  transition: transform 0.5s ease;
+}
+
+.portrait-card:hover .hero-portrait {
+  transform: scale(1.035);
+}
+
+.portrait-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: grid;
+  gap: 5px;
+  padding: 38px 20px 19px;
+  background: linear-gradient(transparent, #090d18e8);
+  color: #eef1f8;
+  font: 11px "DM Mono", monospace;
+  letter-spacing: 1.2px;
+}
+
+.portrait-caption::before {
+  width: 30px;
+  height: 2px;
+  margin-bottom: 3px;
+  background: #7de3d1;
+  content: "";
+}
+
+.portrait-caption span {
+  color: #7de3d1;
+  font-size: 8px;
+}
+
+.button-secondary {
+  color: #e8edf6;
+  background: transparent;
+  border: 1px solid #ffffff35;
+  border-radius: 4px;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.button-secondary:hover {
+  background: #ffffff0b;
+  border-color: #7de3d1;
+  transform: translateY(-2px);
+}
+
+.menu-toggle {
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background: #ffffff0c;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #7de3d1;
+  outline-offset: 4px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+}
+
+.contact-form textarea {
+  min-height: 120px;
+}
+
+.email-link:focus-visible {
+  outline-offset: 6px;
+}
+
+::selection {
+  background: #7de3d1;
+  color: #09131a;
+}
+
+@media (max-width: 800px) {
+  .portrait-card {
+    width: min(320px, 76%);
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .hero-actions .text-link {
+    padding: 12px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .portrait-card {
+    width: min(250px, 76%);
+  }
+
+  .hero-art {
+    overflow: hidden;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .hero-actions .text-link {
+    align-self: flex-start;
+  }
+
+  .contact-form {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
